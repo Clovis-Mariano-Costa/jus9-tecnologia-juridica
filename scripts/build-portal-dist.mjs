@@ -42,8 +42,11 @@ const documentsHtml = readdirSync(path.join(root, "documentos"), { withFileTypes
   .map((entry) => `documentos/${entry.name}`);
 const files = [...new Set([...explicitFiles, ...topLevelHtml, ...documentsHtml])].sort();
 
-if (files.length !== 174) {
-  throw new Error(`Manifesto publico inesperado: esperado=174 atual=${files.length}`);
+// Three reviewed public pages added since the 174-file baseline.
+const approvedNewPages = ["constituicao-ecossistema.html", "entrada-mundo.html", "esclarecimento-historico.html"];
+const expectedCount = 174 + approvedNewPages.length;
+if (files.length !== expectedCount || approvedNewPages.some((file) => !files.includes(file))) {
+  throw new Error(`Manifesto publico inesperado: esperado=${expectedCount} atual=${files.length}`);
 }
 
 rmSync(dist, { recursive: true, force: true });
